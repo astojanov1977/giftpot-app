@@ -7,14 +7,14 @@ FAIL=0
 ok() { echo "PASS  $1"; }
 bad() { echo "FAIL  $1"; FAIL=1; }
 
-# 1. Tests: must show 5 files and 64 tests passing.
+# 1. Tests: must show 8 files and 114 tests passing.
 npm test > "$OUT/test.log" 2>&1
 TEST_EXIT=$?
 sed -i "s/\x1b\[[0-9;]*m//g" "$OUT/test.log"
 TEST_LINE=$(grep -E "^ *(Test Files|Tests) " "$OUT/test.log" | tr -s " " | sed "s/^ //" | paste -sd " " -)
 echo "== npm test (vitest run) =="
 echo "$TEST_LINE"
-if [ "$TEST_EXIT" -eq 0 ] && echo "$TEST_LINE" | grep -q "Test Files 5 passed (5)" && echo "$TEST_LINE" | grep -q "Tests 64 passed (64)"; then ok "tests 5 files / 64 tests"; else bad "tests (exit $TEST_EXIT)"; fi
+if [ "$TEST_EXIT" -eq 0 ] && echo "$TEST_LINE" | grep -q "Test Files 8 passed (8)" && echo "$TEST_LINE" | grep -q "Tests 114 passed (114)"; then ok "tests 8 files / 114 tests"; else bad "tests (exit $TEST_EXIT)"; fi
 
 # 2. Build: typecheck, then vite build into /tmp only (the repo's dist/ is left alone).
 echo "== build (tsc --noEmit && vite build -> $OUT/dist) =="
