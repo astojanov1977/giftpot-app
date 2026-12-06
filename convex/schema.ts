@@ -26,4 +26,3 @@ export default defineSchema({
     redeemedAt: v.optional(v.number()),
   }).index("by_key_hash", ["keyHash"]),
 });
-
